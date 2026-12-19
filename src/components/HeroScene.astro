@@ -1,0 +1,223 @@
+---
+/* Ilustrasi hero low-poly: kapten santai di dek kapal kecil, minum kopi, laut tenang.
+ * Murni SVG + animasi CSS (lihat bagian "Hero scene" di styles.css). Tanpa library.
+ * Semua warna lewat CSS custom properties, jadi ikut tema terang/gelap.
+ * Karakter kapten orisinal: topi tricorn polos, jas biru, bendera berlambang bintang kompas. */
+interface Props { label: string }
+const { label } = Astro.props;
+
+const W = 960; // dua periode, digeser -480 supaya ombak berulang mulus
+const H = 360;
+
+// Angka acak yang selalu sama di tiap build
+const rnd = (n: number) => {
+  const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+function seaLayer(baseY: number, amp: number, step: number, depth: number, seed: number) {
+  const period = 480 / step;
+  const n = W / step;
+  const top: [number, number][] = [];
+  for (let i = 0; i <= n; i++) {
+    const k = i % period;
+    const y = baseY + (k % 2 ? amp : 0) - rnd(seed + k) * amp * 0.6;
+    top.push([i * step, +y.toFixed(1)]);
+  }
+  const base = [...top.map(([x, y]) => `${x},${y}`), `${W},${H}`, `0,${H}`].join(' ');
+  const facets = [];
+  for (let i = 0; i < n; i++) {
+    const [x1, y1] = top[i];
+    const [x2, y2] = top[i + 1];
+    const k = i % period;
+    const mx = (x1 + x2) / 2 + (rnd(seed + k + 40) - 0.5) * step * 0.4;
+    const my = baseY + amp + depth * (0.6 + rnd(seed + k + 80) * 0.5);
+    facets.push({ pts: `${x1},${y1} ${x2},${y2} ${mx.toFixed(1)},${my.toFixed(1)}`, alt: i % 2 === 0 });
+  }
+  return { base, facets };
+}
+
+const far = seaLayer(228, 4, 40, 14, 1);
+const mid = seaLayer(256, 7, 60, 20, 7);
+const front = seaLayer(296, 9, 80, 26, 13);
+
+// Kilau kecil di air
+const sparkles = Array.from({ length: 7 }, (_, i) => ({
+  x: 30 + i * 66 + rnd(i + 200) * 30,
+  y: 246 + rnd(i + 300) * 90,
+  d: (rnd(i + 400) * 4).toFixed(2),
+}));
+
+// Bintang (hanya tampil di tema gelap)
+const stars = Array.from({ length: 14 }, (_, i) => ({
+  x: 14 + rnd(i + 500) * 450,
+  y: 10 + rnd(i + 600) * 150,
+  s: 1.2 + rnd(i + 700) * 1.6,
+  d: (rnd(i + 800) * 5).toFixed(2),
+}));
+const diamond = (x: number, y: number, s: number) =>
+  `${x},${y - s} ${x + s * 0.7},${y} ${x},${y + s} ${x - s * 0.7},${y}`;
+
+// Matahari/bulan low-poly (segi 8)
+const poly = (cx: number, cy: number, r: number, sides = 8, rot = 0) =>
+  Array.from({ length: sides }, (_, i) => {
+    const a = rot + (i / sides) * Math.PI * 2;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+---
+<div class="scene" role="img" aria-label={label} data-i18n-attr="aria-label:hero.illo" data-scene>
+  <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <!-- Langit -->
+    <rect width="480" height="360" style="fill:var(--sky-3)" />
+    <polygon points="0,0 260,0 0,120" style="fill:var(--sky-1)" />
+    <polygon points="260,0 480,0 480,110" style="fill:var(--sky-2)" />
+    <polygon points="0,120 260,0 300,140" style="fill:var(--sky-2)" />
+    <polygon points="260,0 480,110 300,140" style="fill:var(--sky-1)" />
+    <polygon points="0,120 300,140 0,232" style="fill:var(--sky-3)" />
+    <polygon points="300,140 480,110 480,232" style="fill:var(--sky-3)" />
+    <polygon points="0,232 300,140 480,232" style="fill:var(--sky-4)" />
+
+    <!-- Bintang (malam) -->
+    <g class="stars">
+      {stars.map((s) => <polygon class="star" points={diamond(s.x, s.y, s.s)} style={`animation-delay:-${s.d}s`} />)}
+    </g>
+
+    <!-- Matahari (siang) dan bulan (malam) -->
+    <g class="sun">
+      <polygon points={poly(392, 70, 34, 8, Math.PI / 8)} style="fill:var(--sun-glow)" />
+      <polygon points={poly(392, 70, 24, 8)} style="fill:var(--sun-1)" />
+      <polygon points={`392,70 ${poly(392, 70, 24, 8).split(' ').slice(5, 8).join(' ')}`} style="fill:var(--sun-2)" />
+    </g>
+    <g class="moon">
+      <polygon points={poly(392, 66, 22, 7)} style="fill:var(--moon-1)" />
+      <polygon points="392,66 406,52 414,66 404,82" style="fill:var(--moon-2)" />
+      <polygon points="382,60 388,56 390,62" style="fill:var(--moon-2)" />
+    </g>
+
+    <!-- Awan -->
+    <g class="cloud cloud-a">
+      <polygon points="40,62 52,48 68,44 80,34 98,38 108,50 122,54 128,64" style="fill:var(--cloud-1)" />
+      <polygon points="52,48 80,34 98,38 72,56" style="fill:var(--cloud-2)" />
+      <polygon points="40,62 72,56 128,64" style="fill:var(--cloud-2)" />
+    </g>
+    <g class="cloud cloud-b">
+      <polygon points="250,96 260,86 274,84 284,76 300,80 308,90 318,96" style="fill:var(--cloud-1)" />
+      <polygon points="260,86 284,76 300,80 280,92" style="fill:var(--cloud-2)" />
+    </g>
+
+    <!-- Burung camar -->
+    <g class="gull">
+      <path class="gull-wing" d="M0 0 l7 -5 l6 5 l6 -5 l7 5" />
+    </g>
+
+    <!-- Pulau di kejauhan -->
+    <g class="island">
+      <polygon points="40,232 70,220 104,216 136,222 160,232" style="fill:var(--sand-1)" />
+      <polygon points="70,220 104,216 92,232 40,232" style="fill:var(--sand-2)" />
+      <polygon points="62,226 88,204 112,206 132,224" style="fill:var(--hill-1)" />
+      <polygon points="88,204 112,206 100,224" style="fill:var(--hill-2)" />
+      <!-- pohon kelapa -->
+      <polygon points="118,214 121,214 126,182 123,182" style="fill:var(--trunk)" />
+      <g class="palm">
+        <polygon points="124,182 104,186 112,178" style="fill:var(--leaf-1)" />
+        <polygon points="124,182 112,172 128,174" style="fill:var(--leaf-2)" />
+        <polygon points="124,182 140,176 144,186" style="fill:var(--leaf-1)" />
+        <polygon points="124,182 134,192 118,190" style="fill:var(--leaf-2)" />
+      </g>
+    </g>
+
+    <!-- Ombak jauh -->
+    <g class="wave wave-far">
+      <polygon points={far.base} style="fill:var(--sea-1)" />
+      {far.facets.map((f) => <polygon points={f.pts} style={`fill:var(${f.alt ? '--sea-1b' : '--sea-1'})`} />)}
+    </g>
+
+    <!-- Ombak tengah -->
+    <g class="wave wave-mid">
+      <polygon points={mid.base} style="fill:var(--sea-2)" />
+      {mid.facets.map((f) => <polygon points={f.pts} style={`fill:var(${f.alt ? '--sea-2b' : '--sea-2'})`} />)}
+    </g>
+
+    <!-- Kapal + kapten -->
+    <g class="ship">
+      <!-- tali -->
+      <g class="rigging">
+        <line x1="231" y1="106" x2="122" y2="250" />
+        <line x1="231" y1="106" x2="338" y2="240" />
+      </g>
+      <!-- tiang -->
+      <polygon points="228,104 234,104 234,258 228,258" style="fill:var(--wood-3)" />
+      <polygon points="231,104 234,104 234,258 231,258" style="fill:var(--wood-2)" />
+      <!-- bendera: lambang bintang kompas -->
+      <g class="flag">
+        <polygon points="234,100 268,104 263,112 270,120 234,118" style="fill:var(--flag)" />
+        <polygon points="234,100 268,104 263,112 234,109" style="fill:var(--flag-2)" />
+        <polygon points="250,103 252,108 257,109 252,110 250,115 248,110 243,109 248,108" style="fill:var(--sail-1)" />
+      </g>
+      <!-- layar utama -->
+      <g class="sail">
+        <polygon points="236,128 302,136 270,168" style="fill:var(--sail-1)" />
+        <polygon points="302,136 308,198 270,168" style="fill:var(--sail-2)" />
+        <polygon points="308,198 236,204 270,168" style="fill:var(--sail-1)" />
+        <polygon points="236,204 236,128 270,168" style="fill:var(--sail-3)" />
+        <polygon points="236,126 302,134 302,138 236,131" style="fill:var(--wood-3)" />
+      </g>
+      <!-- layar depan -->
+      <polygon points="227,140 196,198 227,234" style="fill:var(--sail-1)" />
+      <polygon points="196,198 160,234 227,234" style="fill:var(--sail-2)" />
+      <polygon points="227,140 160,234 196,198" style="fill:var(--sail-3)" />
+
+      <!-- lambung -->
+      <polygon points="118,246 152,256 150,270" style="fill:var(--wood-1)" />
+      <polygon points="290,238 342,238 338,258 290,258" style="fill:var(--wood-1)" />
+      <polygon points="290,238 342,238 340,244 290,244" style="fill:var(--wood-hi)" />
+      <polygon points="148,256 340,256 318,300 170,300" style="fill:var(--wood-2)" />
+      <polygon points="148,256 340,256 334,268 156,268" style="fill:var(--wood-1)" />
+      <polygon points="240,268 334,268 318,300 250,300" style="fill:var(--wood-3)" />
+      <polygon points="156,268 334,268 331,274 159,274" style="fill:var(--gold)" />
+      {[190, 222, 254, 286].map((x) => <polygon points={diamond(x, 284, 4)} style="fill:var(--porthole)" />)}
+
+      <!-- kapten -->
+      <g class="captain" transform="translate(313 238) scale(1.35) translate(-313 -238)">
+        <polygon points="303,230 311,230 311,238 301,238" style="fill:var(--boot)" />
+        <polygon points="314,230 322,230 324,238 314,238" style="fill:var(--boot)" />
+        <polygon points="305,214 321,214 322,230 304,230" style="fill:var(--pants)" />
+        <polygon points="300,192 326,192 330,220 296,220" style="fill:var(--coat-1)" />
+        <polygon points="313,192 326,192 330,220 313,220" style="fill:var(--coat-2)" />
+        <polygon points="311,196 315,196 315,218 311,218" style="fill:var(--gold)" />
+        <!-- lengan kiri santai -->
+        <polygon points="300,196 293,210 298,213 305,200" style="fill:var(--coat-2)" />
+        <!-- lengan kanan + cangkir kopi -->
+        <polygon points="324,196 334,203 331,209 321,203" style="fill:var(--coat-2)" />
+        <polygon points="331,202 337,202 337,208 331,208" style="fill:var(--skin-1)" />
+        <polygon points="335,196 344,196 343,208 336,208" style="fill:var(--mug)" />
+        <polygon points="344,199 348,200 347,205 343,205" style="fill:var(--mug)" />
+        <g class="steam">
+          <path class="steam-1" d="M338 192 q-3 -5 0 -10 q3 -5 0 -10" />
+          <path class="steam-2" d="M342 192 q3 -5 0 -10 q-3 -5 0 -10" />
+        </g>
+        <!-- kepala -->
+        <polygon points="305,177 313,172 321,177 321,187 313,192 305,187" style="fill:var(--skin-1)" />
+        <polygon points="313,172 321,177 321,187 313,183" style="fill:var(--skin-2)" />
+        <polygon points="306,186 320,186 317,193 309,193" style="fill:var(--beard)" />
+        <polygon points="309,180 311,180 311,182 309,182" style="fill:var(--boot)" />
+        <polygon points="315,180 317,180 317,182 315,182" style="fill:var(--boot)" />
+        <!-- topi tricorn -->
+        <polygon points="298,175 328,175 321,166 313,162 305,166" style="fill:var(--hat)" />
+        <polygon points="313,162 321,166 328,175 313,175" style="fill:var(--hat-2)" />
+        <polygon points="298,175 328,175 326,178 300,178" style="fill:var(--gold)" />
+      </g>
+    </g>
+
+    <!-- Ombak depan (menutup bagian bawah lambung) -->
+    <g class="wave wave-front">
+      <polygon points={front.base} style="fill:var(--sea-3)" />
+      {front.facets.map((f) => <polygon points={f.pts} style={`fill:var(${f.alt ? '--sea-3b' : '--sea-3'})`} />)}
+    </g>
+
+    <!-- Kilau air -->
+    <g class="sparkles">
+      {sparkles.map((s) => <polygon class="sparkle" points={diamond(s.x, s.y, 3)} style={`animation-delay:-${s.d}s`} />)}
+    </g>
+  </svg>
+</div>

@@ -1,0 +1,29 @@
+---
+/* Pembatas ombak low-poly antar bagian. `from` = warna bagian di atas, `to` = warna bagian di bawah.
+ * Lapisan belakang bergeser pelan; lapisan depan diam supaya tepinya selalu rapi. */
+interface Props { from: string; to: string; flip?: boolean }
+const { from, to, flip = false } = Astro.props;
+
+const rnd = (n: number) => {
+  const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+function edge(width: number, step: number, base: number, amp: number, seed: number, period: number) {
+  const pts: string[] = [];
+  for (let i = 0; i <= width / step; i++) {
+    const k = i % period;
+    const y = base - (k % 2 ? amp : 0) - rnd(seed + k) * amp * 0.7;
+    pts.push(`${i * step},${y.toFixed(1)}`);
+  }
+  return [...pts, `${width},80`, `0,80`].join(' ');
+}
+// Lapisan belakang: 2 × 1440 supaya bisa digeser -1440 tanpa terputus
+const back = edge(2880, 90, 40, 14, 3, 16);
+const front = edge(1440, 120, 58, 16, 9, 12);
+---
+<div class={`sea-divider${flip ? ' is-flip' : ''}`} style={`background:var(${from})`} aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+    <g class="divider-back"><polygon points={back} style={`fill:var(${to});opacity:.45`} /></g>
+    <polygon points={front} style={`fill:var(${to})`} />
+  </svg>
+</div>

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import HeroScene from '../components/HeroScene.astro';
+import SeaDivider from '../components/SeaDivider.astro';
 import { t } from '../scripts/main.js';
 
 const T = (key: string) => t('id', key);
@@ -94,6 +96,10 @@ const faqs = [1, 2, 3, 4, 5];
         </button>
       </div>
     </nav>
+    <div class="voyage" aria-hidden="true">
+      <span class="voyage-route"></span>
+      <span class="voyage-ship"><Icon name="sailboat" size={18} /></span>
+    </div>
   </header>
 
   <main id="konten" tabindex="-1">
@@ -101,10 +107,10 @@ const faqs = [1, 2, 3, 4, 5];
     <section class="hero section-sea" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero.eyebrow">{T('hero.eyebrow')}</p>
-          <h1 id="hero-title" data-i18n="hero.h1">{T('hero.h1')}</h1>
-          <p class="lead" data-i18n="hero.sub">{T('hero.sub')}</p>
-          <div class="cta-group">
+          <p data-reveal style="--d:0" class="eyebrow" data-i18n="hero.eyebrow">{T('hero.eyebrow')}</p>
+          <h1 data-reveal style="--d:1" id="hero-title" data-i18n="hero.h1">{T('hero.h1')}</h1>
+          <p data-reveal style="--d:2" class="lead" data-i18n="hero.sub">{T('hero.sub')}</p>
+          <div data-reveal style="--d:3" class="cta-group">
             <div class="btn-row">
               <a class="btn btn-primary btn-lg" href="#daftar" data-i18n="hero.cta">{T('hero.cta')}</a>
               <a class="btn btn-secondary btn-lg" href="#cara-berlayar" data-i18n="hero.cta2">{T('hero.cta2')}</a>
@@ -114,12 +120,9 @@ const faqs = [1, 2, 3, 4, 5];
         </div>
 
         <div class="hero-visual">
-          <div class="illo-placeholder illo-hero" role="img" data-i18n-attr="aria-label:hero.illo" aria-label={T('hero.illo')}>
-            <Icon name="ship" size={32} />
-            <span data-i18n="hero.illo">{T('hero.illo')}</span>
-          </div>
+          <HeroScene label={T('hero.illo')} />
 
-          <figure class="mockup" data-i18n-attr="aria-label:mock.label" aria-label={T('mock.label')}>
+          <figure class="mockup" data-reveal style="--d:3" data-i18n-attr="aria-label:mock.label" aria-label={T('mock.label')}>
             <div class="mockup-head">
               <Icon name="compass" size={20} />
               <span data-i18n="mock.title">{T('mock.title')}</span>
@@ -150,58 +153,64 @@ const faqs = [1, 2, 3, 4, 5];
       </div>
     </section>
 
+    <SeaDivider from="--sea" to="--bg" />
+
     <!-- 2. Masalah -->
     <section class="section" aria-labelledby="problem-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="problem.eyebrow">{T('problem.eyebrow')}</p>
           <h2 id="problem-title" data-i18n="problem.h2">{T('problem.h2')}</h2>
         </header>
         <ul class="card-grid">
-          {problems.map((p) => (
-            <li class="card">
+          {problems.map((p, i) => (
+            <li class="card" data-reveal style={`--d:${i}`}>
               <span class="card-icon"><Icon name={p.icon} /></span>
               <p data-i18n={p.key}>{T(p.key)}</p>
             </li>
           ))}
         </ul>
-        <p class="closing" data-i18n="problem.close">{T('problem.close')}</p>
+        <p class="closing" data-reveal data-i18n="problem.close">{T('problem.close')}</p>
       </div>
     </section>
 
+    <SeaDivider from="--bg" to="--parchment" />
+
     <!-- 3. Edukasi -->
-    <section class="section section-sea" aria-labelledby="edu-title">
+    <section class="section section-parchment" aria-labelledby="edu-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="edu.eyebrow">{T('edu.eyebrow')}</p>
           <h2 id="edu-title" data-i18n="edu.h2">{T('edu.h2')}</h2>
         </header>
         <ul class="card-grid">
-          {ideas.map((c) => (
-            <li class="card">
+          {ideas.map((c, i) => (
+            <li class="card" data-reveal style={`--d:${i}`}>
               <span class="card-icon"><Icon name={c.icon} /></span>
               <h3 data-i18n={c.title}>{T(c.title)}</h3>
               <p data-i18n={c.body}>{T(c.body)}</p>
             </li>
           ))}
         </ul>
-        <p class="caption">
+        <p class="caption" data-reveal>
           <Icon name="book" size={18} />
           <span data-i18n="edu.caption">{T('edu.caption')}</span>
         </p>
       </div>
     </section>
 
+    <SeaDivider from="--parchment" to="--bg" />
+
     <!-- 4. Cara berlayar -->
     <section class="section" id="cara-berlayar" aria-labelledby="how-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="how.eyebrow">{T('how.eyebrow')}</p>
           <h2 id="how-title" data-i18n="how.h2">{T('how.h2')}</h2>
         </header>
         <ol class="steps">
           {steps.map((s, i) => (
-            <li class="step card">
+            <li class="step card" data-reveal style={`--d:${i}`}>
               <div class="illo-placeholder illo-step" role="img" data-i18n-attr={`aria-label:${s.illo}`} aria-label={T(s.illo)}>
                 <Icon name={s.icon} size={28} />
                 <span data-i18n={s.illo}>{T(s.illo)}</span>
@@ -215,15 +224,17 @@ const faqs = [1, 2, 3, 4, 5];
       </div>
     </section>
 
+    <SeaDivider from="--bg" to="--sea" />
+
     <!-- 5. Harga -->
     <section class="section section-sea" id="harga" aria-labelledby="price-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="price.eyebrow">{T('price.eyebrow')}</p>
           <h2 id="price-title" data-i18n="price.h2">{T('price.h2')}</h2>
         </header>
         <div class="price-grid">
-          <article class="card price-card is-featured" aria-labelledby="p1-title">
+          <article class="card price-card is-featured" data-reveal style="--d:0" aria-labelledby="p1-title">
             <span class="badge badge-sea" data-i18n="price.now">{T('price.now')}</span>
             <span class="card-icon"><Icon name="ship" /></span>
             <h3 id="p1-title" data-i18n="price.p1title">{T('price.p1title')}</h3>
@@ -235,8 +246,8 @@ const faqs = [1, 2, 3, 4, 5];
             </div>
           </article>
 
-          {waitlists.map((w) => (
-            <article class="card price-card" aria-labelledby={`${w.id}-title`}>
+          {waitlists.map((w, i) => (
+            <article class="card price-card" data-reveal style={`--d:${i + 1}`} aria-labelledby={`${w.id}-title`}>
               <span class="badge badge-sand" data-i18n="price.soon">{T('price.soon')}</span>
               <span class="card-icon"><Icon name={w.icon} /></span>
               <h3 id={`${w.id}-title`} data-i18n={w.title}>{T(w.title)}</h3>
@@ -270,10 +281,12 @@ const faqs = [1, 2, 3, 4, 5];
       </div>
     </section>
 
+    <SeaDivider from="--sea" to="--bg" />
+
     <!-- 6. Testimoni: disembunyikan sampai ada testimoni asli. Ubah TESTIMONIALS_HIDDEN di atas. -->
     <section class="section" aria-labelledby="testi-title" data-hidden={String(TESTIMONIALS_HIDDEN)}>
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <h2 id="testi-title" class="eyebrow" data-i18n="testi.eyebrow">{T('testi.eyebrow')}</h2>
         </header>
         <div class="card-grid card-grid-2">
@@ -287,13 +300,13 @@ const faqs = [1, 2, 3, 4, 5];
     <!-- 7. FAQ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container container-narrow">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow" data-i18n="nav.faq">{T('nav.faq')}</p>
           <h2 id="faq-title" data-i18n="faq.h2">{T('faq.h2')}</h2>
         </header>
         <div class="faq-list">
           {faqs.map((n) => (
-            <details class="faq">
+            <details class="faq" data-reveal>
               <summary>
                 <span data-i18n={`faq.q${n}`}>{T(`faq.q${n}`)}</span>
                 <Icon name="chevronDown" size={20} class="faq-chevron" />
@@ -305,14 +318,16 @@ const faqs = [1, 2, 3, 4, 5];
       </div>
     </section>
 
+    <SeaDivider from="--bg" to="--sea" />
+
     <!-- 8. CTA akhir -->
     <section class="section section-sea final" id="daftar" aria-labelledby="final-title">
       <div class="container container-narrow center">
-        <span class="card-icon card-icon-lg"><Icon name="compass" size={28} /></span>
+        <span class="card-icon card-icon-lg compass-spin"><Icon name="compass" size={28} /></span>
         <h2 id="final-title" data-i18n="final.h2">{T('final.h2')}</h2>
         <p class="lead" data-i18n="final.sub">{T('final.sub')}</p>
 
-        <div class="final-box card">
+        <div class="final-box card" data-reveal style="--d:1">
           <form class="lead-form" data-lead-form data-source="trial" novalidate>
             <div class="field">
               <label for="f-name" data-i18n="form.name">{T('form.name')}</label>

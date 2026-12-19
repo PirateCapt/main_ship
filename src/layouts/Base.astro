@@ -16,6 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <script is:inline>
       (function () {
         var d = document.documentElement, th = null, lg = null;
+        d.classList.add('js');
         try { th = localStorage.getItem('pc-theme'); lg = localStorage.getItem('pc-lang'); } catch (e) {}
         if (th !== 'light' && th !== 'dark') {
           th = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

@@ -1,51 +1,95 @@
 /* PirateCapt: laut teal + aksen pasir. Semua warna lewat CSS custom properties. */
 
+/* PirateCapt: biru laut + aksen emas/pasir. Semua warna lewat CSS custom properties. */
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #fdfbf6;
   --surface: #ffffff;
-  --sea: #e1f5ee;
-  --border: #cbe6db;
-  --border-accent: #5dcaa5;
-  --text: #04342c;
-  --muted: #3e6058;
-  --primary: #0f6e56;
-  --primary-hover: #085041;
+  --sea: #e3f0fa;
+  --parchment: #fbf3e2;
+  --border: #cfe0ee;
+  --border-accent: #5fa8d8;
+  --text: #0b2239;
+  --muted: #44596e;
+  --primary: #0b5394;
+  --primary-hover: #083d6e;
   --on-primary: #ffffff;
-  --link: #0f6e56;
-  --accent: #1d9e75;
-  --icon-bg: #e1f5ee;
-  --icon-fg: #0f6e56;
+  --link: #0b5394;
+  --accent: #1e7fb8;
+  --gold-line: #c8912e;
+  --icon-bg: #e3f0fa;
+  --icon-fg: #0b5394;
   --sand-bg: #faeeda;
   --sand-fg: #854f0b;
-  --illo-bg: #f2faf7;
+  --illo-bg: #f1f7fc;
   --error: #b42318;
-  --focus: #0f6e56;
+  --focus: #0b5394;
+
+  /* Adegan hero: siang */
+  --sky-1: #7fbbe6; --sky-2: #9ccbee; --sky-3: #bcdcf4; --sky-4: #d8ecfa;
+  --sun-1: #f6c453; --sun-2: #f9d77e; --sun-glow: #fbe3a6;
+  --moon-1: #e8eef5; --moon-2: #c9d6e4;
+  --cloud-1: #ffffff; --cloud-2: #e6f1fa;
+  --sea-1: #5aa3d6; --sea-1b: #4f97cb;
+  --sea-2: #2f7fbf; --sea-2b: #2a73ad;
+  --sea-3: #145c9c; --sea-3b: #0f4f88;
+  --sparkle: #ffffff;
+  --sand-1: #ecd29a; --sand-2: #dcbf80;
+  --hill-1: #3d8f6a; --hill-2: #2f7a58;
+  --trunk: #8a5a3b; --leaf-1: #3f9e6e; --leaf-2: #2f8459;
+  --wood-1: #9c6a45; --wood-2: #7a4a2e; --wood-3: #5e3a22; --wood-hi: #b98457;
+  --gold: #d9a441; --porthole: #3b2416;
+  --sail-1: #f4ebd6; --sail-2: #e3d3b0; --sail-3: #d6c39b;
+  --flag: #13263b; --flag-2: #1d3550;
+  --rope: #5e3a22;
+  --coat-1: #1f4e8c; --coat-2: #173e70; --pants: #e6dccb; --boot: #2a1b12;
+  --skin-1: #e0a77a; --skin-2: #c98e62; --beard: #6b4428;
+  --hat: #22232e; --hat-2: #2f3140; --mug: #f4ebd6; --steam: #ffffff;
+  --gull: #34495e;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e1b18;
-  --surface: #15261f;
-  --sea: #0f2a23;
-  --border: #24413a;
-  --border-accent: #1d9e75;
-  --text: #e6f1ec;
-  --muted: #9db8ae;
-  /* #1D9E75 + teks putih cuma 3,4:1 (gagal AA), jadi tombol pakai teal yang sedikit lebih gelap */
-  --primary: #147d5d;
-  --primary-hover: #0f6e56;
+  --bg: #061627;
+  --surface: #0b2238;
+  --sea: #0a2742;
+  --parchment: #0e1d2e;
+  --border: #1d3e5e;
+  --border-accent: #3d8bc9;
+  --text: #e6f0f8;
+  --muted: #9fb6cc;
+  --primary: #1d64a3;
+  --primary-hover: #17558c;
   --on-primary: #ffffff;
-  --link: #5dcaa5;
-  --accent: #5dcaa5;
-  --icon-bg: #0f2a23;
-  --icon-fg: #5dcaa5;
+  --link: #7dbdeb;
+  --accent: #7dbdeb;
+  --gold-line: #e0b25c;
+  --icon-bg: #0a2742;
+  --icon-fg: #7dbdeb;
   --sand-bg: #412402;
   --sand-fg: #fac775;
-  --illo-bg: #12221c;
+  --illo-bg: #0a1f34;
   --error: #ff9b8f;
-  --focus: #5dcaa5;
+  --focus: #7dbdeb;
+
+  /* Adegan hero: malam */
+  --sky-1: #08172b; --sky-2: #0c1f38; --sky-3: #112a4a; --sky-4: #18375c;
+  --cloud-1: #23406a; --cloud-2: #1c3559;
+  --sea-1: #16406a; --sea-1b: #13395f;
+  --sea-2: #0f3157; --sea-2b: #0d2b4d;
+  --sea-3: #0a2442; --sea-3b: #081e38;
+  --sparkle: #cfe3f5;
+  --sand-1: #8a7650; --sand-2: #766445;
+  --hill-1: #1f4a3a; --hill-2: #183d30;
+  --trunk: #5a3c28; --leaf-1: #245a40; --leaf-2: #1b4a34;
+  --wood-1: #6e4a31; --wood-2: #573822; --wood-3: #42291a; --wood-hi: #84593a;
+  --gold: #c8953a; --porthole: #f2c46d;
+  --sail-1: #c9c0ad; --sail-2: #b3a991; --sail-3: #a39a82;
+  --coat-1: #23518f; --coat-2: #1a4072; --pants: #b8afa0;
+  --skin-1: #c89068; --skin-2: #b07a55;
+  --mug: #d8cfbc; --steam: #cfe3f5;
+  --gull: #9fb6cc;
 }
 
 /* ---------- Dasar ---------- */
@@ -71,7 +115,11 @@ body {
   overflow-wrap: break-word;
 }
 
-h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; letter-spacing: -0.01em; }
+h1, h2, h3 {
+  line-height: 1.2; margin: 0 0 0.5em;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  font-weight: 700; letter-spacing: 0;
+}
 h1 { font-size: clamp(1.85rem, 1.2rem + 3vw, 3rem); }
 h2 { font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.25rem); }
 h3 { font-size: 1.15rem; }
@@ -108,6 +156,7 @@ main:focus { outline: none; }
 
 .section { padding: 64px 0; }
 .section-sea { background: var(--sea); }
+.section-parchment { background: var(--parchment); }
 section[id] { scroll-margin-top: 72px; }
 @media (min-width: 768px) {
   .section { padding: 96px 0; }
@@ -119,6 +168,10 @@ section[id] { scroll-margin-top: 72px; }
   font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--link); margin: 0 0 10px;
 }
+.eyebrow::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 2px 0;
+  background: var(--gold-line); transform: rotate(45deg);
+}
 .lead { font-size: 1.125rem; color: var(--muted); max-width: 40em; }
 .center .lead { margin-left: auto; margin-right: auto; }
 .microcopy { font-size: 0.875rem; color: var(--muted); margin: 10px 0 0; }
@@ -129,7 +182,7 @@ section[id] { scroll-margin-top: 72px; }
   min-height: 48px; padding: 12px 22px;
   border: 1px solid transparent; border-radius: 12px;
   font: inherit; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
-  cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
+  cursor: pointer; transition: background-color .15s, border-color .15s, color .15s, transform .15s;
 }
 .btn-primary { background: var(--primary); color: var(--on-primary); }
 .btn-primary:hover { background: var(--primary-hover); }
@@ -203,12 +256,12 @@ html:not([lang="en"]) .flag-en { display: none; }
 }
 
 /* ---------- Hero ---------- */
-.hero { padding: 48px 0 64px; }
+.hero { padding: 48px 0 32px; }
 .hero-grid { display: grid; gap: 40px; align-items: center; }
 .hero h1 { color: var(--text); }
 .cta-group { margin-top: 28px; }
 @media (min-width: 900px) {
-  .hero { padding: 80px 0 96px; }
+  .hero { padding: 72px 0 48px; }
   .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 56px; }
 }
 
@@ -220,15 +273,14 @@ html:not([lang="en"]) .flag-en { display: none; }
   padding: 20px; text-align: center; font-size: 0.875rem; line-height: 1.45;
 }
 .illo-placeholder .icon { color: var(--icon-fg); }
-.illo-hero { aspect-ratio: 4 / 3; padding-bottom: 72px; }
 .illo-step { aspect-ratio: 16 / 9; margin-bottom: 20px; }
 
 .mockup {
-  position: relative; margin: -56px 0 0 auto; width: min(100%, 340px);
+  position: relative; margin: -20px 12px 0 auto; width: min(calc(100% - 24px), 340px);
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   padding: 18px;
 }
-@media (min-width: 900px) { .mockup { margin-right: -12px; } }
+@media (min-width: 900px) { .mockup { margin: -56px -12px 0 auto; width: min(100%, 340px); } }
 .mockup-head {
   display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 12px;
 }
@@ -377,4 +429,142 @@ html:not([lang="en"]) .flag-en { display: none; }
 .placeholder-note {
   border: 2px dashed var(--border-accent); border-radius: 12px; padding: 20px;
   background: var(--illo-bg); color: var(--muted);
+}
+
+/* ======================================================================
+   Animasi dan suasana. Semua animasi pelan, tanpa kedip, dan mati total
+   kalau pengguna memilih "kurangi gerakan" (prefers-reduced-motion).
+   ====================================================================== */
+
+/* ---------- Hero scene (low-poly) ---------- */
+.scene {
+  position: relative; aspect-ratio: 4 / 3; width: 100%;
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--sky-3);
+}
+.scene svg { display: block; width: 100%; height: 100%; }
+.scene * { transform-box: fill-box; }
+.scene .captain { transform-box: view-box; }
+
+.scene .wave-far { animation: pc-drift 46s linear infinite; }
+.scene .wave-mid { animation: pc-drift 32s linear infinite; }
+.scene .wave-front { animation: pc-drift 22s linear infinite; }
+@keyframes pc-drift { to { transform: translateX(-480px); } }
+
+.scene .ship { transform-origin: 50% 85%; animation: pc-bob 7s ease-in-out infinite; }
+@keyframes pc-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  50% { transform: translateY(-5px) rotate(1.6deg); }
+}
+.scene .flag { transform-origin: 0% 50%; animation: pc-flag 3.2s ease-in-out infinite; }
+@keyframes pc-flag { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-5deg) scaleX(.94); } }
+.scene .sail { transform-origin: 0% 50%; animation: pc-sail 7s ease-in-out infinite; }
+@keyframes pc-sail { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.04); } }
+.scene .rigging line { stroke: var(--rope); stroke-width: 1.2; }
+
+.scene .steam path { fill: none; stroke: var(--steam); stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+.scene .steam-1 { animation: pc-steam 3.6s ease-out infinite; }
+.scene .steam-2 { animation: pc-steam 3.6s ease-out 1.8s infinite; }
+@keyframes pc-steam {
+  0% { opacity: 0; transform: translateY(4px); }
+  30% { opacity: .75; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.scene .cloud-a { animation: pc-cloud 60s linear infinite; }
+.scene .cloud-b { animation: pc-cloud 80s linear -30s infinite; }
+@keyframes pc-cloud { from { transform: translateX(-160px); } to { transform: translateX(520px); } }
+
+.scene .gull { animation: pc-gull 26s linear infinite; }
+.scene .gull-wing { fill: none; stroke: var(--gull); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+  transform-origin: 50% 50%; animation: pc-flap 1.4s ease-in-out infinite; }
+@keyframes pc-gull { from { transform: translate(-40px, 120px); } 50% { transform: translate(220px, 70px); } to { transform: translate(520px, 100px); } }
+@keyframes pc-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+
+.scene .palm { transform-origin: 50% 100%; animation: pc-palm 5s ease-in-out infinite; }
+@keyframes pc-palm { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+.scene .sparkle { fill: var(--sparkle); opacity: 0; animation: pc-sparkle 5s ease-in-out infinite; }
+@keyframes pc-sparkle { 0%, 100% { opacity: 0; } 50% { opacity: .55; } }
+
+.scene .star { fill: #ffffff; opacity: .5; animation: pc-twinkle 6s ease-in-out infinite; }
+@keyframes pc-twinkle { 0%, 100% { opacity: .35; } 50% { opacity: .85; } }
+
+[data-theme="light"] .scene .stars,
+[data-theme="light"] .scene .moon,
+[data-theme="dark"] .scene .sun { display: none; }
+.scene .sun { transform-origin: 50% 50%; animation: pc-sun 40s linear infinite; }
+@keyframes pc-sun { to { transform: rotate(360deg); } }
+
+/* Hemat baterai: hentikan animasi saat adegan tidak terlihat (diatur main.js) */
+.scene.is-paused *, .sea-divider.is-paused * { animation-play-state: paused !important; }
+
+/* Mockup mengapung pelan di atas adegan */
+.hero-visual .mockup { animation: pc-float 8s ease-in-out infinite; }
+@keyframes pc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+/* ---------- Pembatas ombak ---------- */
+.sea-divider { line-height: 0; overflow: hidden; }
+.sea-divider svg { display: block; width: 100%; height: 48px; }
+@media (min-width: 768px) { .sea-divider svg { height: 72px; } }
+.sea-divider .divider-back { animation: pc-divider 40s linear infinite; }
+@keyframes pc-divider { to { transform: translateX(-1440px); } }
+
+/* ---------- Progres pelayaran (di bawah header) ---------- */
+.site-header { --p: 0; }
+.voyage { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.voyage-route {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--border-accent) 0 0) left / calc(var(--p) * 100%) 100% no-repeat;
+}
+.voyage-ship {
+  position: absolute; top: -17px; left: calc(var(--p) * (100% - 22px));
+  color: var(--icon-fg); line-height: 0;
+}
+.voyage-ship .icon { display: block; animation: pc-bob-sm 3s ease-in-out infinite; }
+@keyframes pc-bob-sm { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-1px); } }
+
+/* ---------- Muncul saat di-scroll ---------- */
+html.js [data-reveal] {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--d, 0) * 110ms);
+}
+html.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- Kartu & langkah ---------- */
+.card { transition: transform .25s ease, border-color .25s ease; }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); border-color: var(--border-accent); }
+  html.js .card[data-reveal].is-in:hover { transform: translateY(-4px); }
+}
+.illo-step .icon { animation: pc-bob-sm 4s ease-in-out infinite; }
+
+/* Rute putus-putus yang menghubungkan 3 langkah (desktop) */
+.steps { position: relative; }
+@media (min-width: 768px) {
+  .steps::before {
+    content: ""; position: absolute; left: 8%; right: 8%; top: 76px; height: 2px; z-index: 0;
+    background: repeating-linear-gradient(90deg, var(--gold-line) 0 10px, transparent 10px 20px);
+    animation: pc-route 2.5s linear infinite;
+  }
+  .steps > li { position: relative; z-index: 1; }
+}
+@keyframes pc-route { to { background-position: 20px 0; } }
+
+/* Kompas di CTA akhir berayun pelan */
+.compass-spin .icon { animation: pc-compass 6s ease-in-out infinite; }
+@keyframes pc-compass { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+
+/* Tombol utama: sedikit naik saat disorot */
+@media (hover: hover) {
+  .btn-primary:hover { transform: translateY(-1px); }
+}
+
+/* ---------- Kurangi gerakan ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html.js [data-reveal] { opacity: 1; transform: none; }
+  .scene .steam path, .scene .sparkle { opacity: .5; }
+  .scene .gull { transform: translate(300px, 60px); }
 }

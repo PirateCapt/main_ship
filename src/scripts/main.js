@@ -327,7 +327,7 @@ function init() {
   function syncThemeMeta() {
     themeBtn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
     document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', root.dataset.theme === 'dark' ? '#0E1B18' : '#FFFFFF');
+      ?.setAttribute('content', root.dataset.theme === 'dark' ? '#061627' : '#FDFBF6');
   }
   syncThemeMeta();
 
@@ -431,8 +431,50 @@ function init() {
     });
   });
 
+  initMotion();
+
   if (lang !== 'id') applyLang(lang);
   else syncMenuLabel();
+}
+
+/* ---------- Animasi: muncul saat di-scroll, progres pelayaran, hemat baterai ---------- */
+function initMotion() {
+  const reveals = document.querySelectorAll('[data-reveal]');
+  const animated = document.querySelectorAll('[data-scene], .sea-divider');
+
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    reveals.forEach((el) => revealIO.observe(el));
+
+    // Animasi berhenti saat bagiannya tidak terlihat di layar
+    const pauseIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting));
+    });
+    animated.forEach((el) => pauseIO.observe(el));
+  }
+
+  // Kapal kecil di bawah header bergerak sesuai seberapa jauh halaman di-scroll
+  const header = document.querySelector('.site-header');
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      header.style.setProperty('--p', p.toFixed(4));
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
 }
 
 if (typeof document !== 'undefined') {
