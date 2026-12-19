@@ -1,15 +1,104 @@
 ---
 import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/* TODO: isi email khusus untuk urusan privasi sebelum dipublikasikan. */
+const CONTACT_EMAIL = '';
+const UPDATED = '19 Desember 2026';
 ---
-<!-- PLACEHOLDER: isi kebijakan privasi asli (sesuai UU PDP) sebelum mengumpulkan data sungguhan. -->
-<Base title="Kebijakan privasi · PirateCapt" description="Kebijakan privasi PirateCapt." noindex>
+<Base title="Kebijakan privasi · PirateCapt" description="Data apa yang dikumpulkan PirateCapt, untuk apa, dan hak kamu atas data itu." noindex>
   <main class="section">
-    <div class="container container-narrow prose">
+    <div class="container container-narrow prose privacy">
       <p class="eyebrow">PirateCapt</p>
       <h1>Kebijakan privasi</h1>
-      <p class="placeholder-note">[PLACEHOLDER] Halaman ini belum diisi. Tulis di sini data apa yang dikumpulkan (nama, email atau nomor WhatsApp), untuk apa, berapa lama disimpan, siapa yang memprosesnya, dan cara meminta data dihapus.</p>
+      <p><em>Terakhir diperbarui: {UPDATED}</em></p>
+      <p>Kebijakan ini menjelaskan data apa yang dikumpulkan PirateCapt lewat situs ini dan aplikasi web di <a href="https://piratecapt.web.app">piratecapt.web.app</a>, untuk apa dipakai, dan apa hak kamu. Kami mengacu pada Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP). Pengelola PirateCapt bertindak sebagai pengendali data.</p>
+
+      <h2>1. Data yang kami kumpulkan</h2>
+      <h3>Akun</h3>
+      <p>Alamat email, saat kamu masuk lewat link email. Kalau kamu masuk dengan Google (jika tersedia), kami menerima email dan info profil dasar dari Google. Kami tidak pernah menerima password Google kamu.</p>
+      <h3>Isi yang kamu tulis di aplikasi</h3>
+      <ul>
+        <li>Nama kapten, nama kapal, pilihan bendera, dan bahasa.</li>
+        <li>Target harian: judul, area hidup, tanggal, dan status selesai.</li>
+        <li>Catatan hari yang sudah kamu tutup (Labuh Jangkar).</li>
+      </ul>
+      <p>Sebaiknya jangan menulis informasi sensitif (misalnya soal kesehatan atau keuangan secara rinci) di judul target.</p>
+      <h3>Donasi</h3>
+      <p>Pembayaran diproses oleh Lynk.id. Kami tidak menerima data kartu atau rekening kamu. Saat kamu berdonasi dari aplikasi, kami mengirim ID akun kamu ke Lynk.id supaya donasi tercatat ke akun yang benar, lalu menyimpan nama, nominal, item, nomor pesanan, dan waktu pembayaran.</p>
+      <h3>Data pemakaian (analitik)</h3>
+      <p>Aplikasi memakai PostHog untuk memahami bagaimana fitur dipakai. Yang tercatat:</p>
+      <ul>
+        <li>Halaman yang dibuka, klik, dan kejadian seperti menambah atau menyelesaikan target (hanya area hidup dan jenisnya), menutup hari, meminta login, atau menekan tombol donasi.</li>
+        <li>Jenis perangkat, browser, bahasa, alamat IP, dan perkiraan lokasi dari alamat IP.</li>
+        <li>ID acak di perangkat kamu. Setelah kamu login, data ini dikaitkan dengan ID akun kamu.</li>
+      </ul>
+      <p>Judul target, nama kapten, dan alamat email tidak dikirim ke PostHog. Teks pada tombol dan isian yang kamu klik disamarkan, dan layar kamu tidak direkam.</p>
+      <h3>Form di situs ini</h3>
+      <p>Form daftar dan daftar tunggu meminta nama serta email atau nomor WhatsApp, dengan persetujuan kamu, untuk mengirim hasil, tips mingguan, atau kabar rilis.</p>
+
+      <h2>2. Untuk apa data dipakai</h2>
+      <ul>
+        <li>Menjalankan akun dan fitur aplikasi, termasuk sinkron antar perangkat.</li>
+        <li>Mengirim link masuk.</li>
+        <li>Memberi lencana Kru Pendukung kepada donatur.</li>
+        <li>Memperbaiki aplikasi berdasarkan pola pemakaian.</li>
+        <li>Menghubungi kamu soal hal yang sudah kamu setujui.</li>
+        <li>Menjaga keamanan dan memenuhi kewajiban hukum.</li>
+      </ul>
+      <p>Dasar pemrosesannya adalah persetujuan kamu, pelaksanaan layanan yang kamu minta, kepentingan yang sah untuk menjaga dan memperbaiki layanan, serta kewajiban hukum. Kami tidak menjual data kamu dan tidak memakainya untuk iklan.</p>
+
+      <h2>3. Pihak yang membantu memproses data</h2>
+      <ul>
+        <li><a href="https://supabase.com/privacy" rel="noopener" target="_blank">Supabase</a>: login dan database, server di Singapura.</li>
+        <li><a href="https://posthog.com/privacy" rel="noopener" target="_blank">PostHog</a>: analitik, server di Amerika Serikat.</li>
+        <li><a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Google Firebase Hosting</a>: menayangkan aplikasi.</li>
+        <li><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Pages</a>: menayangkan situs ini.</li>
+        <li><a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google</a>: login Google, jika kamu memakainya.</li>
+        <li>Lynk.id: pembayaran donasi.</li>
+      </ul>
+      <p>Penyedia hosting dapat mencatat data teknis seperti alamat IP. Karena sebagian server berada di luar Indonesia, data kamu dapat diproses di negara lain. Kami juga dapat membuka data jika diwajibkan hukum.</p>
+
+      <h2>4. Penyimpanan di perangkat kamu</h2>
+      <p>Aplikasi memakai penyimpanan browser untuk sesi login, pilihan bahasa dan tema, data mode coba, ID analitik, serta berkas aplikasi supaya bisa dipasang di perangkat. Di mode coba tanpa akun, target kamu hanya tersimpan di perangkat ini dan tidak dikirim ke database kami. Data pemakaian tetap tercatat di analitik. Kamu bisa menghapusnya lewat pengaturan browser.</p>
+
+      <h2>5. Lama penyimpanan</h2>
+      <p>Data akun dan isinya disimpan selama akun kamu aktif. Kalau kamu minta akun dihapus, profil, target, dan catatan harian ikut dihapus. Catatan donasi dapat kami simpan untuk pembukuan, tanpa kaitan ke akun. Data analitik disimpan selama masih diperlukan, dan bisa kamu minta untuk dihapus.</p>
+
+      <h2>6. Keamanan</h2>
+      <p>Data dikirim lewat koneksi terenkripsi (HTTPS), dan aturan akses database membuat tiap pengguna hanya bisa membaca datanya sendiri. Tidak ada sistem yang sepenuhnya aman. Kalau terjadi kegagalan pelindungan data pribadi, kami memberi tahu kamu dan lembaga berwenang paling lambat 3 x 24 jam sesuai UU PDP.</p>
+
+      <h2>7. Hak kamu</h2>
+      <p>Sesuai UU PDP, kamu berhak:</p>
+      <ul>
+        <li>mendapat informasi, mengakses, dan meminta salinan data kamu;</li>
+        <li>memperbaiki atau memperbarui data yang salah;</li>
+        <li>meminta data dihapus atau pemrosesannya dihentikan;</li>
+        <li>menarik persetujuan, menunda, atau membatasi pemrosesan;</li>
+        <li>mengajukan keberatan dan menuntut ganti rugi atas pelanggaran, sesuai ketentuan hukum.</li>
+      </ul>
+      {CONTACT_EMAIL
+        ? <p>Kirim permintaan ke <strong>{CONTACT_EMAIL}</strong> dari email akun kamu. Kami dapat meminta verifikasi sebelum memprosesnya.</p>
+        : <p>Alamat email untuk mengirim permintaan akan segera kami cantumkan di halaman ini.</p>}
+
+      <h2>8. Anak-anak</h2>
+      <p>Kalau kamu berusia di bawah 18 tahun, pakai PirateCapt dengan izin orang tua atau wali.</p>
+
+      <h2>9. Perubahan</h2>
+      <p>Kebijakan ini bisa diperbarui. Tanggal di atas menunjukkan versi terbaru, dan perubahan penting akan kami umumkan di aplikasi atau lewat email.</p>
+
+      <h2>10. Kontak</h2>
+      <p>{CONTACT_EMAIL ? <>Pertanyaan soal privasi: <strong>{CONTACT_EMAIL}</strong>.</> : 'Email kontak privasi segera dicantumkan.'}</p>
+
       <p><a class="btn btn-secondary" href={`${base}/`}>Kembali ke beranda</a></p>
     </div>
   </main>
 </Base>
+
+<style>
+  .privacy h2 { margin: 36px 0 12px; font-size: 1.375rem; }
+  .privacy h3 { margin: 20px 0 8px; font-size: 1.0625rem; }
+  .privacy p, .privacy ul { margin: 0 0 14px; }
+  .privacy ul { padding-left: 22px; list-style: disc; }
+  .privacy a:not(.btn) { overflow-wrap: anywhere; }
+</style>
