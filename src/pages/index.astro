@@ -1,0 +1,361 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t } from '../scripts/main.js';
+
+const T = (key: string) => t('id', key);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/* Ubah ke "false" kalau testimoni asli sudah diisi di bagian "Testimoni" di bawah. */
+const TESTIMONIALS_HIDDEN = true;
+
+/* Link sosial media: ganti dengan akun asli. */
+const SOCIAL = {
+  instagram: 'https://www.instagram.com/', // TODO: ganti dengan akun Instagram PirateCapt
+  tiktok: 'https://www.tiktok.com/', // TODO: ganti dengan akun TikTok PirateCapt
+};
+
+const problems = [
+  { icon: 'packages', key: 'problem.c1' },
+  { icon: 'battery', key: 'problem.c2' },
+  { icon: 'mapQuestion', key: 'problem.c3' },
+] as const;
+
+const ideas = [
+  { icon: 'hourglass', title: 'edu.c1t', body: 'edu.c1' },
+  { icon: 'bolt', title: 'edu.c2t', body: 'edu.c2' },
+  { icon: 'sunrise', title: 'edu.c3t', body: 'edu.c3' },
+] as const;
+
+const steps = [
+  { icon: 'map', title: 'how.s1t', body: 'how.s1', illo: 'how.s1illo' },
+  { icon: 'listCheck', title: 'how.s2t', body: 'how.s2', illo: 'how.s2illo' },
+  { icon: 'cloudStorm', title: 'how.s3t', body: 'how.s3', illo: 'how.s3illo' },
+] as const;
+
+const waitlists = [
+  { id: 'ebook', icon: 'book', title: 'price.p2title', desc: 'price.p2desc' },
+  { id: 'workshop', icon: 'school', title: 'price.p3title', desc: 'price.p3desc' },
+] as const;
+
+const faqs = [1, 2, 3, 4, 5];
+---
+<Base>
+  <a class="skip-link" href="#konten" data-i18n="skip">{T('skip')}</a>
+
+  <!-- 0. Navigasi -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Utama">
+      <a class="logo" href="#top">
+        <Icon name="sailboat" size={26} />
+        <span>PirateCapt</span>
+      </a>
+
+      <div class="nav-menu" id="nav-menu" data-open="false">
+        <ul class="nav-links">
+          <li><a href="#cara-berlayar" data-i18n="nav.how">{T('nav.how')}</a></li>
+          <li><a href="#harga" data-i18n="nav.price">{T('nav.price')}</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">{T('nav.faq')}</a></li>
+        </ul>
+        <div class="nav-menu-cta">
+          <a class="btn btn-primary btn-sm" href="#daftar" data-i18n="nav.cta">{T('nav.cta')}</a>
+          <p class="microcopy" data-i18n="nav.trial">{T('nav.trial')}</p>
+        </div>
+      </div>
+
+      <div class="nav-tools">
+        <button class="tool-btn lang-btn" type="button" data-lang-toggle aria-label="Ganti bahasa / Change language">
+          <svg class="flag flag-id" viewBox="0 0 30 20" width="22" height="15" aria-hidden="true" focusable="false">
+            <rect width="30" height="10" fill="#E70011" />
+            <rect y="10" width="30" height="10" fill="#FFFFFF" />
+            <rect x=".5" y=".5" width="29" height="19" fill="none" stroke="#00000033" />
+          </svg>
+          <svg class="flag flag-en" viewBox="0 0 60 30" width="22" height="15" aria-hidden="true" focusable="false">
+            <clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z" /></clipPath>
+            <clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+            <g clip-path="url(#uk-s)">
+              <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4" />
+              <path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10" />
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+            </g>
+          </svg>
+          <span class="lang-code" data-lang-code>ID</span>
+        </button>
+        <button class="tool-btn theme-btn" type="button" data-theme-toggle aria-label="Ganti tema / Toggle theme" aria-pressed="false">
+          <Icon name="moon" size={20} class="icon-moon" />
+          <Icon name="sun" size={20} class="icon-sun" />
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="#daftar" data-i18n="nav.cta">{T('nav.cta')}</a>
+        <button class="tool-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
+          <Icon name="menu" size={22} class="icon-menu" />
+          <Icon name="x" size={22} class="icon-close" />
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten" tabindex="-1">
+    <!-- 1. Hero -->
+    <section class="hero section-sea" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">{T('hero.eyebrow')}</p>
+          <h1 id="hero-title" data-i18n="hero.h1">{T('hero.h1')}</h1>
+          <p class="lead" data-i18n="hero.sub">{T('hero.sub')}</p>
+          <div class="cta-group">
+            <div class="btn-row">
+              <a class="btn btn-primary btn-lg" href="#daftar" data-i18n="hero.cta">{T('hero.cta')}</a>
+              <a class="btn btn-secondary btn-lg" href="#cara-berlayar" data-i18n="hero.cta2">{T('hero.cta2')}</a>
+            </div>
+            <p class="microcopy" data-i18n="hero.micro">{T('hero.micro')}</p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="illo-placeholder illo-hero" role="img" data-i18n-attr="aria-label:hero.illo" aria-label={T('hero.illo')}>
+            <Icon name="ship" size={32} />
+            <span data-i18n="hero.illo">{T('hero.illo')}</span>
+          </div>
+
+          <figure class="mockup" data-i18n-attr="aria-label:mock.label" aria-label={T('mock.label')}>
+            <div class="mockup-head">
+              <Icon name="compass" size={20} />
+              <span data-i18n="mock.title">{T('mock.title')}</span>
+            </div>
+            <ul class="quest-list">
+              <li class="quest is-done">
+                <Icon name="circleCheck" size={22} />
+                <span data-i18n="mock.q1">{T('mock.q1')}</span>
+                <span class="sr-only" data-i18n="mock.checked">{T('mock.checked')}</span>
+              </li>
+              <li class="quest">
+                <Icon name="circle" size={22} />
+                <span data-i18n="mock.q2">{T('mock.q2')}</span>
+                <span class="sr-only" data-i18n="mock.open">{T('mock.open')}</span>
+              </li>
+              <li class="quest">
+                <Icon name="circle" size={22} />
+                <span data-i18n="mock.q3">{T('mock.q3')}</span>
+                <span class="sr-only" data-i18n="mock.open">{T('mock.open')}</span>
+              </li>
+            </ul>
+            <figcaption class="mockup-foot">
+              <Icon name="anchor" size={16} />
+              <span data-i18n="mock.done">{T('mock.done')}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Masalah -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="problem.eyebrow">{T('problem.eyebrow')}</p>
+          <h2 id="problem-title" data-i18n="problem.h2">{T('problem.h2')}</h2>
+        </header>
+        <ul class="card-grid">
+          {problems.map((p) => (
+            <li class="card">
+              <span class="card-icon"><Icon name={p.icon} /></span>
+              <p data-i18n={p.key}>{T(p.key)}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="closing" data-i18n="problem.close">{T('problem.close')}</p>
+      </div>
+    </section>
+
+    <!-- 3. Edukasi -->
+    <section class="section section-sea" aria-labelledby="edu-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="edu.eyebrow">{T('edu.eyebrow')}</p>
+          <h2 id="edu-title" data-i18n="edu.h2">{T('edu.h2')}</h2>
+        </header>
+        <ul class="card-grid">
+          {ideas.map((c) => (
+            <li class="card">
+              <span class="card-icon"><Icon name={c.icon} /></span>
+              <h3 data-i18n={c.title}>{T(c.title)}</h3>
+              <p data-i18n={c.body}>{T(c.body)}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="caption">
+          <Icon name="book" size={18} />
+          <span data-i18n="edu.caption">{T('edu.caption')}</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Cara berlayar -->
+    <section class="section" id="cara-berlayar" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="how.eyebrow">{T('how.eyebrow')}</p>
+          <h2 id="how-title" data-i18n="how.h2">{T('how.h2')}</h2>
+        </header>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li class="step card">
+              <div class="illo-placeholder illo-step" role="img" data-i18n-attr={`aria-label:${s.illo}`} aria-label={T(s.illo)}>
+                <Icon name={s.icon} size={28} />
+                <span data-i18n={s.illo}>{T(s.illo)}</span>
+              </div>
+              <p class="step-num"><span data-i18n="how.step">{T('how.step')}</span> {i + 1}</p>
+              <h3 data-i18n={s.title}>{T(s.title)}</h3>
+              <p data-i18n={s.body}>{T(s.body)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Harga -->
+    <section class="section section-sea" id="harga" aria-labelledby="price-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="price.eyebrow">{T('price.eyebrow')}</p>
+          <h2 id="price-title" data-i18n="price.h2">{T('price.h2')}</h2>
+        </header>
+        <div class="price-grid">
+          <article class="card price-card is-featured" aria-labelledby="p1-title">
+            <span class="badge badge-sea" data-i18n="price.now">{T('price.now')}</span>
+            <span class="card-icon"><Icon name="ship" /></span>
+            <h3 id="p1-title" data-i18n="price.p1title">{T('price.p1title')}</h3>
+            <p class="price" data-i18n="price.p1price">{T('price.p1price')}</p>
+            <p data-i18n="price.p1desc">{T('price.p1desc')}</p>
+            <div class="price-cta">
+              <a class="btn btn-primary btn-block" href="#daftar" data-i18n="price.p1cta">{T('price.p1cta')}</a>
+              <p class="microcopy" data-i18n="price.p1note">{T('price.p1note')}</p>
+            </div>
+          </article>
+
+          {waitlists.map((w) => (
+            <article class="card price-card" aria-labelledby={`${w.id}-title`}>
+              <span class="badge badge-sand" data-i18n="price.soon">{T('price.soon')}</span>
+              <span class="card-icon"><Icon name={w.icon} /></span>
+              <h3 id={`${w.id}-title`} data-i18n={w.title}>{T(w.title)}</h3>
+              <p data-i18n={w.desc}>{T(w.desc)}</p>
+              <div class="price-cta">
+                <button class="btn btn-secondary btn-block" type="button" data-waitlist-toggle aria-expanded="false" aria-controls={`wait-${w.id}`} data-i18n="wait.cta">{T('wait.cta')}</button>
+                <div class="waitlist" id={`wait-${w.id}`} hidden>
+                  <form class="lead-form" data-lead-form data-source={w.id} novalidate>
+                    <div class="field">
+                      <label for={`wait-${w.id}-contact`} data-i18n="wait.label">{T('wait.label')}</label>
+                      <input id={`wait-${w.id}-contact`} name="contact" type="text" inputmode="email" autocomplete="email"
+                        data-i18n-attr="placeholder:form.contactHint" placeholder={T('form.contactHint')}
+                        aria-invalid="false" aria-errormessage={`wait-${w.id}-contact-err`} aria-describedby={`wait-${w.id}-contact-err`} />
+                      <p class="field-error" id={`wait-${w.id}-contact-err`} aria-live="polite"></p>
+                    </div>
+                    <div class="field field-check">
+                      <input id={`wait-${w.id}-consent`} name="consent" type="checkbox"
+                        aria-invalid="false" aria-errormessage={`wait-${w.id}-consent-err`} aria-describedby={`wait-${w.id}-consent-err`} />
+                      <label for={`wait-${w.id}-consent`} data-i18n="wait.consent">{T('wait.consent')}</label>
+                      <p class="field-error" id={`wait-${w.id}-consent-err`} aria-live="polite"></p>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit" data-i18n="wait.submit">{T('wait.submit')}</button>
+                    <p class="field-error" data-form-status aria-live="polite"></p>
+                  </form>
+                  <p class="thanks" data-thanks data-thanks-key="wait.thanks" tabindex="-1" hidden aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Testimoni: disembunyikan sampai ada testimoni asli. Ubah TESTIMONIALS_HIDDEN di atas. -->
+    <section class="section" aria-labelledby="testi-title" data-hidden={String(TESTIMONIALS_HIDDEN)}>
+      <div class="container">
+        <header class="section-head">
+          <h2 id="testi-title" class="eyebrow" data-i18n="testi.eyebrow">{T('testi.eyebrow')}</h2>
+        </header>
+        <div class="card-grid card-grid-2">
+          <!-- Ganti isi dua kartu ini dengan testimoni ASLI (dengan izin peserta). Jangan mengarang. -->
+          <blockquote class="card testi-placeholder"><p data-i18n="testi.placeholder">{T('testi.placeholder')}</p></blockquote>
+          <blockquote class="card testi-placeholder"><p data-i18n="testi.placeholder">{T('testi.placeholder')}</p></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="nav.faq">{T('nav.faq')}</p>
+          <h2 id="faq-title" data-i18n="faq.h2">{T('faq.h2')}</h2>
+        </header>
+        <div class="faq-list">
+          {faqs.map((n) => (
+            <details class="faq">
+              <summary>
+                <span data-i18n={`faq.q${n}`}>{T(`faq.q${n}`)}</span>
+                <Icon name="chevronDown" size={20} class="faq-chevron" />
+              </summary>
+              <p data-i18n={`faq.a${n}`}>{T(`faq.a${n}`)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA akhir -->
+    <section class="section section-sea final" id="daftar" aria-labelledby="final-title">
+      <div class="container container-narrow center">
+        <span class="card-icon card-icon-lg"><Icon name="compass" size={28} /></span>
+        <h2 id="final-title" data-i18n="final.h2">{T('final.h2')}</h2>
+        <p class="lead" data-i18n="final.sub">{T('final.sub')}</p>
+
+        <div class="final-box card">
+          <form class="lead-form" data-lead-form data-source="trial" novalidate>
+            <div class="field">
+              <label for="f-name" data-i18n="form.name">{T('form.name')}</label>
+              <input id="f-name" name="name" type="text" autocomplete="given-name"
+                aria-invalid="false" aria-errormessage="f-name-err" aria-describedby="f-name-err" />
+              <p class="field-error" id="f-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-contact" data-i18n="form.contact">{T('form.contact')}</label>
+              <input id="f-contact" name="contact" type="text" inputmode="email" autocomplete="email"
+                data-i18n-attr="placeholder:form.contactHint" placeholder={T('form.contactHint')}
+                aria-invalid="false" aria-errormessage="f-contact-err" aria-describedby="f-contact-err" />
+              <p class="field-error" id="f-contact-err" aria-live="polite"></p>
+            </div>
+            <div class="field field-check">
+              <input id="f-consent" name="consent" type="checkbox"
+                aria-invalid="false" aria-errormessage="f-consent-err" aria-describedby="f-consent-err" />
+              <label for="f-consent" data-i18n="form.consent">{T('form.consent')}</label>
+              <p class="field-error" id="f-consent-err" aria-live="polite"></p>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" data-i18n="form.submit">{T('form.submit')}</button>
+            <p class="microcopy" data-i18n="form.micro">{T('form.micro')}</p>
+            <p class="field-error" data-form-status aria-live="polite"></p>
+          </form>
+          <p class="thanks thanks-lg" data-thanks data-thanks-key="form.thanks" tabindex="-1" hidden aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="logo logo-sm"><Icon name="anchor" size={18} /> <span>© PirateCapt</span></p>
+      <ul class="footer-links">
+        <li><a href={`${base}/kebijakan-privasi/`} data-i18n="footer.privacy">{T('footer.privacy')}</a></li>
+        <li><a href={SOCIAL.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={18} /> Instagram</a></li>
+        <li><a href={SOCIAL.tiktok} rel="noopener" target="_blank"><Icon name="tiktok" size={18} /> TikTok</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/main.js';
+  </script>
+</Base>

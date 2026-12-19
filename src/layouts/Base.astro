@@ -1,0 +1,48 @@
+---
+import '../styles/styles.css';
+import { t } from '../scripts/main.js';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = t('id', 'meta.title'), description = t('id', 'meta.desc'), noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Pasang tema & bahasa sebelum CSS dimuat, supaya tidak berkedip -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, th = null, lg = null;
+        try { th = localStorage.getItem('pc-theme'); lg = localStorage.getItem('pc-lang'); } catch (e) {}
+        if (th !== 'light' && th !== 'dark') {
+          th = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.setAttribute('data-theme', th);
+        if (lg !== 'id' && lg !== 'en') {
+          lg = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'id';
+        }
+        d.setAttribute('lang', lg);
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PirateCapt" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
